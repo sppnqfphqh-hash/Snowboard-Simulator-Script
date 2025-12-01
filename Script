@@ -1,0 +1,126 @@
+--// CREATE SCREEN GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "SkateHub"
+gui.ResetOnSpawn = false
+gui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+--// MAIN FRAME
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 350, 0, 350)
+frame.Position = UDim2.new(0.5, -175, 0.5, -175)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+
+--// TITLE BAR
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -40, 0, 40)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.Text = "SnowBoard Simulator"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 18
+title.Parent = frame
+
+--// CLOSE BUTTON
+local close = Instance.new("TextButton")
+close.Size = UDim2.new(0, 40, 0, 40)
+close.Position = UDim2.new(1, -40, 0, 0)
+close.BackgroundTransparency = 1
+close.Font = Enum.Font.GothamBold
+close.Text = "X"
+close.TextColor3 = Color3.fromRGB(200, 0, 0)
+close.TextSize = 20
+close.Parent = frame
+
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+--// BUTTON CREATOR
+local function createButton(text, order)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -20, 0, 50)
+    btn.Position = UDim2.new(0, 10, 0, 50 + ((order - 1) * 60))
+    btn.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+    btn.BorderSizePixel = 0
+    btn.Font = Enum.Font.GothamBold
+    btn.Text = text
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.TextSize = 16
+    btn.Parent = frame
+    return btn
+end
+
+--// BUTTON FEEDBACK FUNCTION
+local function showDone(btn, originalText)
+    btn.Text = "Done!"
+    task.wait(1)
+    btn.Text = originalText
+end
+
+-----------------------------------------------------------
+-- BUTTON 1 — INF WINS
+-----------------------------------------------------------
+local winsBtn = createButton("inf wins", 1)
+
+winsBtn.MouseButton1Click:Connect(function()
+    local args = {
+        "Wins",
+        math.huge,
+        true
+    }
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("AddValue"):FireServer(unpack(args))
+    showDone(winsBtn, "inf wins")
+end)
+
+-----------------------------------------------------------
+-- BUTTON 2 — INF POWER
+-----------------------------------------------------------
+local powerBtn = createButton("inf Power", 2)
+
+powerBtn.MouseButton1Click:Connect(function()
+    local args = {
+        "Power",
+        math.huge,
+        true
+    }
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("AddValue"):FireServer(unpack(args))
+    showDone(powerBtn, "inf Power")
+end)
+
+-----------------------------------------------------------
+-- BUTTON 3 — INF REBIRTHS
+-----------------------------------------------------------
+local rebirthBtn = createButton("inf rebirth", 3)
+
+rebirthBtn.MouseButton1Click:Connect(function()
+    local args = {
+        "Rebirths",
+        math.huge,
+        true
+    }
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("AddValue"):FireServer(unpack(args))
+    showDone(rebirthBtn, "inf rebirth")
+end)
+
+-----------------------------------------------------------
+-- BUTTON 4 — GET BEST PET
+-----------------------------------------------------------
+local petBtn = createButton("(Get The Best Pet) Caution: May Bug Game", 4)
+
+petBtn.MouseButton1Click:Connect(function()
+    local args = {
+        {
+            "Nuclear Hydra",
+            false,
+            "Huge",
+            "1764581360916642",
+            "Void"
+        },
+        "Pets"
+    }
+    game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("AddValueToTable"):FireServer(unpack(args))
+    showDone(petBtn, "(Get The Best Pet) Caution: May Bug Game")
+end)
